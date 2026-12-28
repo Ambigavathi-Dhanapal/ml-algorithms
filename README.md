@@ -1,4 +1,4 @@
-# Machine Learning Algorithms — Study & Implementation Tracker
+# Machine Learning Algorithms — Study & Implementation Portfolio
 
 A structured, category-wise portfolio of core ML algorithms built in Python using a consistent **7-step leakage-safe `Pipeline` workflow**—from problem framing and EDA through `joblib` model packaging—paired with visual interview notes.
 
@@ -9,15 +9,30 @@ A structured, category-wise portfolio of core ML algorithms built in Python usin
 ```text
 ml-algorithms/
 ├── README.md
-└── day-01-supervised-learning/
-    ├── 01_linear_regression.ipynb
-    ├── 02_regularized_regression.ipynb
-    ├── 03_california_housing_regression.ipynb
-    ├── 04_logistic_regression.ipynb
-    ├── 05_knn.ipynb
-    ├── 06_svm.ipynb
-    ├── 07_naive_bayes.ipynb
-    ├── INTERVIEW_NOTES_Day01.md
+├── 01-supervised-learning/
+│   ├── 01_linear_regression.ipynb
+│   ├── 02_regularized_regression.ipynb
+│   ├── 03_california_housing_regression.ipynb
+│   ├── 04_logistic_regression.ipynb
+│   ├── 05_knn.ipynb
+│   ├── 06_svm.ipynb
+│   ├── 07_naive_bayes.ipynb
+│   ├── INTERVIEW_NOTES.md
+│   └── images/
+├── 02-unsupervised-learning/
+│   ├── 08_kmeans.ipynb
+│   ├── 09_hierarchical_clustering.ipynb
+│   ├── 10_dbscan.ipynb
+│   ├── 11_pca.ipynb
+│   ├── 12_isolation_forest.ipynb
+│   ├── INTERVIEW_NOTES.md
+│   └── images/
+└── 03-trees-and-ensembles/
+    ├── 13_decision_tree.ipynb
+    ├── 14_random_forest.ipynb
+    ├── 15_extra_trees.ipynb
+    ├── 16_gradient_boosting_xgboost.ipynb
+    ├── INTERVIEW_NOTES.md
     └── images/
 ```
 
@@ -93,70 +108,67 @@ pip install numpy pandas scikit-learn matplotlib joblib jupyter
 
 ---
 
-## 1. Supervised Learning — Regression (Predicting Continuous Values)
+## 1. Supervised Learning — Regression (`01-supervised-learning/`)
 
 | Status | Algorithm | Notebook | Key Concepts & Interview Focus |
 |---|---|---|---|
-| [x] | **Linear Regression** | [`01_linear_regression.ipynb`](day-01-supervised-learning/01_linear_regression.ipynb) | `load_diabetes`, straight-line assumption, MAE vs. RMSE vs. $R^2$, residuals |
-| [x] | **Ridge & Lasso Regression** (L2 / L1) | [`02_regularized_regression.ipynb`](day-01-supervised-learning/02_regularized_regression.ipynb) | Bias–variance tradeoff, L1 feature selection vs. L2 shrinkage, `RidgeCV`/`LassoCV` |
-| [x] | **California Housing Regression** | [`03_california_housing_regression.ipynb`](day-01-supervised-learning/03_california_housing_regression.ipynb) | Real-world 20k rows, ratio feature engineering (`bedrooms_per_room`), `RidgeCV` |
+| [x] | **Linear Regression** | [`01_linear_regression.ipynb`](01-supervised-learning/01_linear_regression.ipynb) | `load_diabetes`, straight-line assumption, MAE vs. RMSE vs. $R^2$, residuals |
+| [x] | **Ridge & Lasso Regression** (L2 / L1) | [`02_regularized_regression.ipynb`](01-supervised-learning/02_regularized_regression.ipynb) | Bias–variance tradeoff, L1 feature selection vs. L2 shrinkage, `RidgeCV`/`LassoCV` |
+| [x] | **California Housing Regression** | [`03_california_housing_regression.ipynb`](01-supervised-learning/03_california_housing_regression.ipynb) | Real-world 20k rows, ratio feature engineering (`bedrooms_per_room`), `RidgeCV` |
 
 ---
 
-## 2. Supervised Learning — Classification (Predicting Categories)
+## 2. Supervised Learning — Classification (`01-supervised-learning/`)
 
 | Status | Algorithm | Notebook | Key Concepts & Interview Focus |
 |---|---|---|---|
-| [x] | **Logistic Regression** | [`04_logistic_regression.ipynb`](day-01-supervised-learning/04_logistic_regression.ipynb) | Sigmoid, log-loss, precision/recall/F1, ROC-AUC, threshold tuning (`0.5` vs `0.3`) |
-| [x] | **k-Nearest Neighbors (k-NN)** | [`05_knn.ipynb`](day-01-supervised-learning/05_knn.ipynb) | Distance metrics, mandatory scaling, choosing `k`, curse of dimensionality |
-| [x] | **Support Vector Machine (SVM)** | [`06_svm.ipynb`](day-01-supervised-learning/06_svm.ipynb) | Margin maximization, support vectors, `C` tuning, linear vs. RBF kernel |
-| [x] | **Naive Bayes** (`GaussianNB`) | [`07_naive_bayes.ipynb`](day-01-supervised-learning/07_naive_bayes.ipynb) | Bayes' theorem, conditional independence assumption, class priors & probabilities |
+| [x] | **Logistic Regression** | [`04_logistic_regression.ipynb`](01-supervised-learning/04_logistic_regression.ipynb) | Sigmoid, log-loss, precision/recall/F1, ROC-AUC, threshold tuning (`0.5` vs `0.3`) |
+| [x] | **k-Nearest Neighbors (k-NN)** | [`05_knn.ipynb`](01-supervised-learning/05_knn.ipynb) | Distance metrics, mandatory scaling, choosing `k`, curse of dimensionality |
+| [x] | **Support Vector Machine (SVM)** | [`06_svm.ipynb`](01-supervised-learning/06_svm.ipynb) | Margin maximization, support vectors, `C` tuning, linear vs. RBF kernel |
+| [x] | **Naive Bayes** (`GaussianNB`) | [`07_naive_bayes.ipynb`](01-supervised-learning/07_naive_bayes.ipynb) | Bayes' theorem, conditional independence assumption, class priors & probabilities |
 
-> **Day 1 Interview Cheat Sheet:** [`INTERVIEW_NOTES_Day01.md`](day-01-supervised-learning/INTERVIEW_NOTES_Day01.md) (visuals + definitions + rapid-fire Q&A)
+> **Module 1 Interview Notes:** [`01-supervised-learning/INTERVIEW_NOTES.md`](01-supervised-learning/INTERVIEW_NOTES.md)
 
 ---
 
-## 3. Tree-Based Models & Ensembles *(Planned — Day 2 & 3)*
+## 3. Unsupervised Learning & Anomaly Detection (`02-unsupervised-learning/`)
+
+| Status | Algorithm | Notebook | Key Concepts & Interview Focus |
+|---|---|---|---|
+| [x] | **K-Means Clustering** | [`08_kmeans.ipynb`](02-unsupervised-learning/08_kmeans.ipynb) | Centroids, inertia, Elbow method, Silhouette score, `k-means++`, scaling |
+| [x] | **Hierarchical Clustering** | [`09_hierarchical_clustering.ipynb`](02-unsupervised-learning/09_hierarchical_clustering.ipynb) | Bottom-up merging, `ward`/`complete`/`average` linkage, **Dendrogram** |
+| [x] | **DBSCAN** | [`10_dbscan.ipynb`](02-unsupervised-learning/10_dbscan.ipynb) | Density-based (`eps`, `min_samples`), curved shapes, automatic noise (`-1`) |
+| [x] | **Principal Component Analysis (PCA)** | [`11_pca.ipynb`](02-unsupervised-learning/11_pca.ipynb) | Variance maximization, Scree plot, 2D projection, mandatory scaling |
+| [x] | **Isolation Forest** | [`12_isolation_forest.ipynb`](02-unsupervised-learning/12_isolation_forest.ipynb) | Random splits, short path length for anomalies, `contamination`, PR-AUC |
+
+> **Module 2 Interview Notes:** [`02-unsupervised-learning/INTERVIEW_NOTES.md`](02-unsupervised-learning/INTERVIEW_NOTES.md)
+
+---
+
+## 4. Tree-Based Models & Ensembles (`03-trees-and-ensembles/`)
+
+| Status | Algorithm | Notebook | Key Concepts & Interview Focus |
+|---|---|---|---|
+| [x] | **Decision Tree** (CART) | [`13_decision_tree.ipynb`](03-trees-and-ensembles/13_decision_tree.ipynb) | Gini impurity vs. entropy, `plot_tree`, overfitting vs. `max_depth` pruning |
+| [x] | **Random Forest** (Bagging) | [`14_random_forest.ipynb`](03-trees-and-ensembles/14_random_forest.ipynb) | Bootstrap aggregating, `StratifiedKFold`, `GridSearchCV`, `oob_score`, feature importance |
+| [x] | **Extra Trees** | [`15_extra_trees.ipynb`](03-trees-and-ensembles/15_extra_trees.ipynb) | Random split thresholds vs. best splits, speed & variance reduction on `load_digits` |
+| [x] | **AdaBoost, Gradient Boosting & XGBoost** | [`16_gradient_boosting_xgboost.ipynb`](03-trees-and-ensembles/16_gradient_boosting_xgboost.ipynb) | Sequential residual learning, `learning_rate`, early stopping, `HistGradientBoosting` / LightGBM |
+
+> **Module 3 Interview Notes:** [`03-trees-and-ensembles/INTERVIEW_NOTES.md`](03-trees-and-ensembles/INTERVIEW_NOTES.md)
+
+---
+
+## 5. Text Retrieval & Neural Foundations *(Planned — `04-text-retrieval-and-neural-nets/`)*
 
 | Status | Algorithm | Planned Notebook | Key Concepts & Interview Focus |
 |---|---|---|---|
-| [ ] | **Decision Tree** (CART) | `08_decision_tree.ipynb` | Gini impurity vs. entropy, information gain, overfitting, pruning (`max_depth`) |
-| [ ] | **Random Forest** (Bagging) | `09_random_forest.ipynb` | Bootstrap aggregating, feature subsampling, variance reduction, feature importance |
-| [ ] | **XGBoost / Gradient Boosting** (+ LightGBM notes) | `10_xgboost_gradient_boosting.ipynb` | Sequential residual learning, learning rate, early stopping, depth-wise vs. leaf-wise, SHAP |
+| [ ] | **TF-IDF + Cosine Similarity** | `17_tfidf_cosine_similarity.ipynb` | Sparse text representation, IDF weighting, BM25 intuition, sparse vs. dense RAG retrieval |
+| [ ] | **MLP & Autoencoder** | `18_mlp_and_autoencoder.ipynb` | Forward/backpropagation, ReLU, Adam optimizer, reconstruction error for anomaly detection |
 
 ---
 
-## 4. Unsupervised Learning — Clustering & Dimensionality Reduction *(Planned — Day 4)*
-
-| Status | Algorithm | Planned Notebook | Key Concepts & Interview Focus |
-|---|---|---|---|
-| [ ] | **K-Means Clustering** | `11_kmeans.ipynb` | Centroids, inertia, Elbow method, Silhouette score, `k-means++`, scaling |
-| [ ] | **DBSCAN** | `12_dbscan.ipynb` | Density-based clustering (`eps`, `min_samples`), arbitrary shapes, outlier detection |
-| [ ] | **Principal Component Analysis (PCA)** | `13_pca.ipynb` | Variance maximization, eigenvalues/eigenvectors, explained variance ratio, scaling |
-
----
-
-## 5. Anomaly Detection *(Planned — Day 5)*
-
-| Status | Algorithm | Planned Notebook | Key Concepts & Interview Focus |
-|---|---|---|---|
-| [ ] | **Isolation Forest** | `14_isolation_forest.ipynb` | Random feature splits, path length as anomaly score, `contamination`, imbalanced PR-AUC |
-
----
-
-## 6. Text Retrieval & Neural Foundations *(Planned — Day 5 & 6)*
-
-| Status | Algorithm | Planned Notebook | Key Concepts & Interview Focus |
-|---|---|---|---|
-| [ ] | **TF-IDF + Cosine Similarity** | `15_tfidf_cosine_similarity.ipynb` | Sparse text representation, IDF weighting, BM25 intuition, sparse vs. dense RAG retrieval |
-| [ ] | **MLP & Autoencoder** | `16_mlp_and_autoencoder.ipynb` | Forward/backpropagation, ReLU, Adam optimizer, reconstruction error for anomaly detection |
-
----
-
-## Sprint Progress
-- [x] **Day 1 (Supervised Learning — 7 Notebooks + Interview Notes):** `01`–`07` + [`INTERVIEW_NOTES_Day01.md`](day-01-supervised-learning/INTERVIEW_NOTES_Day01.md)
-- [ ] **Day 2 (Tree-Based Models & Ensembles):** Decision Tree + Random Forest
-- [ ] **Day 3 (Boosting):** XGBoost / Gradient Boosting + LightGBM notes
-- [ ] **Day 4 (Unsupervised Learning):** K-Means + DBSCAN + PCA
-- [ ] **Day 5 (Anomaly Detection & Retrieval):** Isolation Forest + TF-IDF & Cosine Similarity
-- [ ] **Day 6 (Neural Foundations & Review):** MLP & Autoencoder + Side-by-side comparison & mock interview
+## Module Progress
+- [x] **Module 1 — Supervised Learning (7 Notebooks + Visual Notes):** [`01-supervised-learning/`](01-supervised-learning/)
+- [x] **Module 2 — Unsupervised Learning & Anomaly Detection (5 Notebooks + Visual Notes):** [`02-unsupervised-learning/`](02-unsupervised-learning/)
+- [x] **Module 3 — Tree-Based Models & Ensembles (4 Notebooks + Visual Notes):** [`03-trees-and-ensembles/`](03-trees-and-ensembles/)
+- [ ] **Module 4 — Text Retrieval & Neural Foundations:** TF-IDF & Cosine Similarity + MLP & Autoencoder (`17`–`18`)

@@ -1,4 +1,4 @@
-# Day 1 — Supervised Learning Interview Cheat Sheet
+# Module 1 — Supervised Learning Interview Cheat Sheet
 
 > Quick-revision notes: 7-step ML pipeline, data preparation, regression, classification, and the 6 core Day 1 algorithms (`01`–`07`).
 
@@ -35,6 +35,8 @@ Every notebook follows Steps **1–7** (`Problem Framing → Data Prep → EDA �
 
 - **Standardization (`StandardScaler`):** Centers features to mean $0$ and standard deviation $1$ using $Z = (X - \mu)/\sigma$; required for linear, distance (`k-NN`, `SVM`), neural, and `PCA` models.
 - **Normalization (`MinMaxScaler`):** Rescales features into a fixed range, usually $[0, 1]$.
+- **Outliers (`RobustScaler`):** Scales using median and IQR instead of mean/std—use when data has extreme outliers or heavy skew.
+- **Time-Series Split:** Never random-split time-ordered data; use a chronological split (`TimeSeriesSplit`) to prevent future leakage.
 
 ---
 
