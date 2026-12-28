@@ -27,13 +27,20 @@ ml-algorithms/
 │   ├── 12_isolation_forest.ipynb
 │   ├── INTERVIEW_NOTES.md
 │   └── images/
-└── 03-trees-and-ensembles/
-    ├── 13_decision_tree.ipynb
-    ├── 14_random_forest.ipynb
-    ├── 15_extra_trees.ipynb
-    ├── 16_gradient_boosting_xgboost.ipynb
-    ├── INTERVIEW_NOTES.md
-    └── images/
+├── 03-trees-and-ensembles/
+│   ├── 13_decision_tree.ipynb
+│   ├── 14_random_forest.ipynb
+│   ├── 15_extra_trees.ipynb
+│   ├── 16_gradient_boosting_xgboost.ipynb
+│   ├── INTERVIEW_NOTES.md
+│   └── images/
+├── 04-text-retrieval-and-neural-nets/
+│   ├── 17_tfidf_cosine_similarity.ipynb
+│   ├── 18_mlp_and_autoencoder.ipynb
+│   ├── INTERVIEW_NOTES.md
+│   └── images/
+└── generated-models/
+    └── *.joblib (18 saved pipelines/artifacts)
 ```
 
 ```bash
@@ -158,12 +165,14 @@ pip install numpy pandas scikit-learn matplotlib joblib jupyter
 
 ---
 
-## 5. Text Retrieval & Neural Foundations *(Planned — `04-text-retrieval-and-neural-nets/`)*
+## 5. Text Retrieval & Neural Foundations (`04-text-retrieval-and-neural-nets/`)
 
-| Status | Algorithm | Planned Notebook | Key Concepts & Interview Focus |
+| Status | Algorithm | Notebook | Key Concepts & Interview Focus |
 |---|---|---|---|
-| [ ] | **TF-IDF + Cosine Similarity** | `17_tfidf_cosine_similarity.ipynb` | Sparse text representation, IDF weighting, BM25 intuition, sparse vs. dense RAG retrieval |
-| [ ] | **MLP & Autoencoder** | `18_mlp_and_autoencoder.ipynb` | Forward/backpropagation, ReLU, Adam optimizer, reconstruction error for anomaly detection |
+| [x] | **TF-IDF + Cosine Similarity** | [`17_tfidf_cosine_similarity.ipynb`](04-text-retrieval-and-neural-nets/17_tfidf_cosine_similarity.ipynb) | Sparse text representation, IDF weighting, BM25 intuition, sparse vs. dense RAG retrieval |
+| [x] | **MLP & Autoencoder** | [`18_mlp_and_autoencoder.ipynb`](04-text-retrieval-and-neural-nets/18_mlp_and_autoencoder.ipynb) | Forward/backpropagation, ReLU, Adam optimizer, reconstruction error for anomaly detection |
+
+> **Module 4 Interview Notes:** [`04-text-retrieval-and-neural-nets/INTERVIEW_NOTES.md`](04-text-retrieval-and-neural-nets/INTERVIEW_NOTES.md)
 
 ---
 
@@ -171,4 +180,4 @@ pip install numpy pandas scikit-learn matplotlib joblib jupyter
 - [x] **Module 1 — Supervised Learning (7 Notebooks + Visual Notes):** [`01-supervised-learning/`](01-supervised-learning/)
 - [x] **Module 2 — Unsupervised Learning & Anomaly Detection (5 Notebooks + Visual Notes):** [`02-unsupervised-learning/`](02-unsupervised-learning/)
 - [x] **Module 3 — Tree-Based Models & Ensembles (4 Notebooks + Visual Notes):** [`03-trees-and-ensembles/`](03-trees-and-ensembles/)
-- [ ] **Module 4 — Text Retrieval & Neural Foundations:** TF-IDF & Cosine Similarity + MLP & Autoencoder (`17`–`18`)
+- [x] **Module 4 — Text Retrieval & Neural Foundations (2 Notebooks + Visual Notes):** [`04-text-retrieval-and-neural-nets/`](04-text-retrieval-and-neural-nets/)
