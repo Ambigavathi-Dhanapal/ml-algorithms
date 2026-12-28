@@ -9,6 +9,10 @@ A structured, category-wise portfolio of core ML algorithms built in Python usin
 ```text
 ml-algorithms/
 ├── README.md
+├── requirements.txt
+├── pyproject.toml
+├── .gitignore
+├── .github/workflows/ci.yml
 ├── 01-supervised-learning/
 │   ├── 01_linear_regression.ipynb
 │   ├── 02_regularized_regression.ipynb
@@ -46,13 +50,47 @@ ml-algorithms/
 │   ├── 22_reinforcement_learning_qlearning.ipynb
 │   ├── INTERVIEW_NOTES.md
 │   └── images/
-└── generated-models/
-    └── *.joblib (22 saved pipelines/artifacts)
+├── 06-mlops/
+│   ├── Dockerfile
+│   ├── README.md
+│   ├── src/
+│   │   ├── features.py
+│   │   ├── train.py
+│   │   └── app.py
+│   └── tests/
+│       └── test_api.py
+└── generated-models/               # Auto-generated when notebooks run (gitignored)
+    └── *.joblib
 ```
 
-```bash
-pip install numpy pandas scikit-learn matplotlib joblib jupyter
-```
+### Quickstart
+
+1. **Create and activate a virtual environment:**
+
+   ```powershell
+   # Windows (PowerShell)
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   ```bash
+   # macOS / Linux
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+2. **Install pinned dependencies:**
+
+   ```bash
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+3. **Run the notebooks:**
+   - **VS Code / Cursor:** Open any `.ipynb` file and select `.venv` via **Select Kernel → Python Environments**.
+   - **JupyterLab:** Run `jupyter lab` from the activated environment.
+
+> **Note on Saved Models:** Trained `.joblib` pipelines are excluded from Git to keep the repository lightweight. Running any notebook automatically generates and saves its model artifact into `generated-models/`.
 
 ---
 
@@ -202,3 +240,23 @@ pip install numpy pandas scikit-learn matplotlib joblib jupyter
 - [x] **Module 3 — Tree-Based Models & Ensembles (4 Notebooks + Visual Notes):** [`03-trees-and-ensembles/`](03-trees-and-ensembles/)
 - [x] **Module 4 — Text Retrieval & Neural Foundations (2 Notebooks + Visual Notes):** [`04-text-retrieval-and-neural-nets/`](04-text-retrieval-and-neural-nets/)
 - [x] **Module 5 — Production ML Concepts & Reinforcement Learning (4 Notebooks + Visual Notes):** [`05-advanced-ml-and-rl/`](05-advanced-ml-and-rl/)
+- [x] **Module 6 — Production MLOps Serving (`06-mlops/`):** [`06-mlops/`](06-mlops/) — FastAPI (`/health`, `/predict`), `pytest`, `Ruff`, `Dockerfile`, and GitHub Actions CI
+
+---
+
+## Step 8 — Production MLOps Serving (`06-mlops/`)
+
+Serves the California Housing `RidgeCV` pipeline (`03_california_housing_regression.joblib`) as a validated REST API. See [`06-mlops/README.md`](06-mlops/README.md) for full details.
+
+```bash
+# 1. Start the FastAPI server (auto-trains if model artifact is missing)
+PYTHONPATH=06-mlops uvicorn src.app:app --reload
+
+# 2. Lint and run tests
+ruff check 06-mlops
+pytest -v
+
+# 3. Build and run with Docker
+docker build -f 06-mlops/Dockerfile -t ml-algorithms-api .
+docker run -p 8000:8000 ml-algorithms-api
+```
