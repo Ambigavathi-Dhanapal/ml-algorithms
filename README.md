@@ -10,7 +10,6 @@ A structured, category-wise portfolio of core ML algorithms built in Python usin
 ml-algorithms/
 ├── README.md
 ├── requirements.txt
-├── pyproject.toml
 ├── .gitignore
 ├── .github/workflows/ci.yml
 ├── 01-supervised-learning/
@@ -52,6 +51,7 @@ ml-algorithms/
 │   └── images/
 ├── 06-mlops/
 │   ├── Dockerfile
+│   ├── pyproject.toml
 │   ├── README.md
 │   ├── src/
 │   │   ├── features.py
@@ -253,8 +253,8 @@ Serves the California Housing `RidgeCV` pipeline (`03_california_housing_regress
 PYTHONPATH=06-mlops uvicorn src.app:app --reload
 
 # 2. Lint and run tests
-ruff check 06-mlops
-pytest -v
+python -m ruff check 06-mlops --config 06-mlops/pyproject.toml
+python -m pytest -c 06-mlops/pyproject.toml -v
 
 # 3. Build and run with Docker
 docker build -f 06-mlops/Dockerfile -t ml-algorithms-api .

@@ -1,8 +1,8 @@
 [tool.pytest.ini_options]
-testpaths = ["06-mlops/tests"]
-pythonpath = ["06-mlops"]
+testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["06-mlops"]
+src = ["06-mlops", "."]

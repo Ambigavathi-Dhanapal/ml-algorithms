@@ -7,6 +7,7 @@ Serves the California Housing `RidgeCV` pipeline (`03_california_housing_regress
 ```text
 06-mlops/
 ├── Dockerfile
+├── pyproject.toml
 ├── README.md
 ├── src/
 │   ├── __init__.py
@@ -21,8 +22,8 @@ Serves the California Housing `RidgeCV` pipeline (`03_california_housing_regress
 
 ### 1. Lint & Run Tests
 ```bash
-python -m ruff check 06-mlops
-python -m pytest -v
+python -m ruff check 06-mlops --config 06-mlops/pyproject.toml
+python -m pytest -c 06-mlops/pyproject.toml -v
 ```
 
 ### 2. Train & Start the FastAPI Server
