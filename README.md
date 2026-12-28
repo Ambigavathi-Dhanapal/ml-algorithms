@@ -39,8 +39,15 @@ ml-algorithms/
 │   ├── 18_mlp_and_autoencoder.ipynb
 │   ├── INTERVIEW_NOTES.md
 │   └── images/
+├── 05-advanced-ml-and-rl/
+│   ├── 19_imbalance_smote_and_calibration.ipynb
+│   ├── 20_timeseries_cv_and_explainability.ipynb
+│   ├── 21_recommender_and_drift_testing.ipynb
+│   ├── 22_reinforcement_learning_qlearning.ipynb
+│   ├── INTERVIEW_NOTES.md
+│   └── images/
 └── generated-models/
-    └── *.joblib (18 saved pipelines/artifacts)
+    └── *.joblib (22 saved pipelines/artifacts)
 ```
 
 ```bash
@@ -176,8 +183,22 @@ pip install numpy pandas scikit-learn matplotlib joblib jupyter
 
 ---
 
+## 6. Production ML Concepts & Reinforcement Learning (`05-advanced-ml-and-rl/`)
+
+| Status | Algorithm / Concept | Notebook | Key Concepts & Interview Focus |
+|---|---|---|---|
+| [x] | **Imbalanced Learning, SMOTE & Calibration** | [`19_imbalance_smote_and_calibration.ipynb`](05-advanced-ml-and-rl/19_imbalance_smote_and_calibration.ipynb) | `class_weight`, train-only SMOTE, PR-AUC threshold tuning, `CalibratedClassifierCV`, Brier score |
+| [x] | **Time-Series CV & Explainability** | [`20_timeseries_cv_and_explainability.ipynb`](05-advanced-ml-and-rl/20_timeseries_cv_and_explainability.ipynb) | Lag/rolling features, `TimeSeriesSplit` vs. leaky K-Fold, `permutation_importance` |
+| [x] | **Recommender Systems, A/B Testing & Drift** | [`21_recommender_and_drift_testing.ipynb`](05-advanced-ml-and-rl/21_recommender_and_drift_testing.ipynb) | Collaborative filtering (`TruncatedSVD`), cold-start, z-test, KS-test & PSI |
+| [x] | **Reinforcement Learning (Bandits & Q-Learning)** | [`22_reinforcement_learning_qlearning.ipynb`](05-advanced-ml-and-rl/22_reinforcement_learning_qlearning.ipynb) | Multi-Armed Bandits ($\epsilon$-greedy, UCB1), MDP, Bellman Q-Learning, RLHF bridge |
+
+> **Module 5 Interview Notes:** [`05-advanced-ml-and-rl/INTERVIEW_NOTES.md`](05-advanced-ml-and-rl/INTERVIEW_NOTES.md)
+
+---
+
 ## Module Progress
 - [x] **Module 1 — Supervised Learning (7 Notebooks + Visual Notes):** [`01-supervised-learning/`](01-supervised-learning/)
 - [x] **Module 2 — Unsupervised Learning & Anomaly Detection (5 Notebooks + Visual Notes):** [`02-unsupervised-learning/`](02-unsupervised-learning/)
 - [x] **Module 3 — Tree-Based Models & Ensembles (4 Notebooks + Visual Notes):** [`03-trees-and-ensembles/`](03-trees-and-ensembles/)
 - [x] **Module 4 — Text Retrieval & Neural Foundations (2 Notebooks + Visual Notes):** [`04-text-retrieval-and-neural-nets/`](04-text-retrieval-and-neural-nets/)
+- [x] **Module 5 — Production ML Concepts & Reinforcement Learning (4 Notebooks + Visual Notes):** [`05-advanced-ml-and-rl/`](05-advanced-ml-and-rl/)
