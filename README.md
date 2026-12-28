@@ -12,11 +12,11 @@ ml-algorithms/
 └── day-01-supervised-learning/
     ├── 01_linear_regression.ipynb
     ├── 02_regularized_regression.ipynb
-    ├── 03_logistic_regression.ipynb
-    ├── 04_knn.ipynb
-    ├── 05_svm.ipynb
-    ├── 06_naive_bayes.ipynb
-    ├── 07_california_housing_regression.ipynb
+    ├── 03_california_housing_regression.ipynb
+    ├── 04_logistic_regression.ipynb
+    ├── 05_knn.ipynb
+    ├── 06_svm.ipynb
+    ├── 07_naive_bayes.ipynb
     ├── INTERVIEW_NOTES_Day01.md
     └── images/
 ```
@@ -99,7 +99,7 @@ pip install numpy pandas scikit-learn matplotlib joblib jupyter
 |---|---|---|---|
 | [x] | **Linear Regression** | [`01_linear_regression.ipynb`](day-01-supervised-learning/01_linear_regression.ipynb) | `load_diabetes`, straight-line assumption, MAE vs. RMSE vs. $R^2$, residuals |
 | [x] | **Ridge & Lasso Regression** (L2 / L1) | [`02_regularized_regression.ipynb`](day-01-supervised-learning/02_regularized_regression.ipynb) | Bias–variance tradeoff, L1 feature selection vs. L2 shrinkage, `RidgeCV`/`LassoCV` |
-| [x] | **California Housing Regression** | [`07_california_housing_regression.ipynb`](day-01-supervised-learning/07_california_housing_regression.ipynb) | Real-world 20k rows, ratio feature engineering (`bedrooms_per_room`), `RidgeCV` |
+| [x] | **California Housing Regression** | [`03_california_housing_regression.ipynb`](day-01-supervised-learning/03_california_housing_regression.ipynb) | Real-world 20k rows, ratio feature engineering (`bedrooms_per_room`), `RidgeCV` |
 
 ---
 
@@ -107,10 +107,10 @@ pip install numpy pandas scikit-learn matplotlib joblib jupyter
 
 | Status | Algorithm | Notebook | Key Concepts & Interview Focus |
 |---|---|---|---|
-| [x] | **Logistic Regression** | [`03_logistic_regression.ipynb`](day-01-supervised-learning/03_logistic_regression.ipynb) | Sigmoid, log-loss, precision/recall/F1, ROC-AUC, threshold tuning (`0.5` vs `0.3`) |
-| [x] | **k-Nearest Neighbors (k-NN)** | [`04_knn.ipynb`](day-01-supervised-learning/04_knn.ipynb) | Distance metrics, mandatory scaling, choosing `k`, curse of dimensionality |
-| [x] | **Support Vector Machine (SVM)** | [`05_svm.ipynb`](day-01-supervised-learning/05_svm.ipynb) | Margin maximization, support vectors, `C` tuning, linear vs. RBF kernel |
-| [x] | **Naive Bayes** (`GaussianNB`) | [`06_naive_bayes.ipynb`](day-01-supervised-learning/06_naive_bayes.ipynb) | Bayes' theorem, conditional independence assumption, class priors & probabilities |
+| [x] | **Logistic Regression** | [`04_logistic_regression.ipynb`](day-01-supervised-learning/04_logistic_regression.ipynb) | Sigmoid, log-loss, precision/recall/F1, ROC-AUC, threshold tuning (`0.5` vs `0.3`) |
+| [x] | **k-Nearest Neighbors (k-NN)** | [`05_knn.ipynb`](day-01-supervised-learning/05_knn.ipynb) | Distance metrics, mandatory scaling, choosing `k`, curse of dimensionality |
+| [x] | **Support Vector Machine (SVM)** | [`06_svm.ipynb`](day-01-supervised-learning/06_svm.ipynb) | Margin maximization, support vectors, `C` tuning, linear vs. RBF kernel |
+| [x] | **Naive Bayes** (`GaussianNB`) | [`07_naive_bayes.ipynb`](day-01-supervised-learning/07_naive_bayes.ipynb) | Bayes' theorem, conditional independence assumption, class priors & probabilities |
 
 > **Day 1 Interview Cheat Sheet:** [`INTERVIEW_NOTES_Day01.md`](day-01-supervised-learning/INTERVIEW_NOTES_Day01.md) (visuals + definitions + rapid-fire Q&A)
 
